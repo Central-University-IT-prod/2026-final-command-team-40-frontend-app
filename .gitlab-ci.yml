@@ -1,0 +1,35 @@
+stages:
+  - build-and-push-to-registry
+  - deploy
+
+variables:
+  IMAGE_TAG: $IMAGE_BASE_URL/frontend-app:$CI_COMMIT_SHORT_SHA
+  IMAGE_LATEST: $IMAGE_BASE_URL/frontend-app:latest
+
+build-and-push-to-registry:
+  stage: build-and-push-to-registry
+  image: docker:24.0.0
+  services:
+    - name: docker:24.0.0-dind
+      alias: docker
+      command: [ "--tls=false" ]
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
+  before_script:
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD registry.prodcontest.com
+  script:
+    - docker build --platform linux/amd64 -t $IMAGE_TAG -t $IMAGE_LATEST .
+    - docker push $IMAGE_TAG
+    - docker push $IMAGE_LATEST
+  only:
+    - master
+
+deploy:
+  stage: deploy
+  image: ubuntu:22.04
+  script:
+    - apt-get update && apt-get install -y openssh-client curl
+    - chmod 600 $ssh_key
+    - ssh -o StrictHostKeyChecking=no -i $ssh_key ubuntu@89.169.189.218 \
+        "sudo kubectl set image deployment/frontend frontend=$IMAGE_TAG -n system"

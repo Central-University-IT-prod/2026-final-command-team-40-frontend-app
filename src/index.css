@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/inter-400.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/inter-500.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/inter-600.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/inter-700.ttf') format('truetype');
+}
+
+@theme {
+  --color-primary: #FFDD2D;
+  --color-primary-hover: #FCC521;
+  --color-primary-active: #FAB619;
+  --color-dark: #1A1A1A;
+  --color-text: #333333;
+  --color-bg: #F6F7F8;
+  --color-card: #FFFFFF;
+  --color-gray-100: #F6F7F8;
+  --color-gray-200: #EBEDF0;
+  --color-gray-300: #D1D5DB;
+  --color-gray-400: #9299A2;
+  --color-gray-500: #6B7280;
+  --color-error: #E64646;
+  --font-family-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family-sans);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.01em;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Responsive UI scaling on wider screens */
+:root {
+  --ui-scale: 1;
+}
+
+@media (min-width: 1024px) {
+  :root { --ui-scale: 1.06; }
+}
+@media (min-width: 1280px) {
+  :root { --ui-scale: 1.1; }
+}
+@media (min-width: 1536px) {
+  :root { --ui-scale: 1.14; }
+}
+@media (min-width: 1920px) {
+  :root { --ui-scale: 1.2; }
+}
+
+@media (min-width: 1024px) {
+  body {
+    zoom: var(--ui-scale);
+  }
+}
+
+::selection {
+  background-color: #FFDD2D;
+  color: #1A1A1A;
+}
+
+/* Hide scrollbar for TikTok-style feed */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
